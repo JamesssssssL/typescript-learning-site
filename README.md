@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TS Lessons
 
-## Getting Started
+A small TypeScript learning site built with Next.js. Each lesson teaches one
+concept, shows the mistake it prevents, lets you run the code in the browser,
+and ends with multiple-choice practice questions.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command             | What it does                          |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Start the dev server                  |
+| `npm run build`     | Type-check and build for production   |
+| `npm run lint`      | Run ESLint                            |
+| `npx tsc --noEmit`  | Type-check only                       |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/
+  page.tsx                 # curriculum overview
+  lessons/[slug]/page.tsx  # renders one lesson
+  not-found.tsx            # 404
+components/
+  CodeBlock.tsx
+  Callout.tsx              # "Watch out for" panel
+  Playground.tsx           # textarea + run button
+  Quiz.tsx                 # radio-based MCQ with instant feedback
+content/
+  lessons/*.ts             # one typed Lesson object per file
+lib/
+  lessons.ts               # Lesson types, registry, ordering
+  playground.ts            # lazy compiler loading and sandboxed execution
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Lessons
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Primitive types
+2. Inference and annotations
+3. Arrays and tuples
+4. Objects and optional properties
+5. Unions and narrowing
+6. Functions
+7. any, unknown, and never
+8. Aliases and interfaces
 
-## Deploy on Vercel
+## Add a lesson
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create `content/lessons/my-lesson.ts` exporting a `Lesson` object.
+2. Import it in `lib/lessons.ts` and add it to the `lessons` array.
+3. Set `order` to control its position.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The `Lesson` type enforces the anatomy: `concept`, `example`, `gotchas`,
+`playground`, `practice`, and `recap`. The lesson page and home list pick it up
+automatically.
+
+Practice questions are multiple choice:
+
+```ts
+{
+  id: "unique-id",
+  kind: "predict-type",
+  prompt: "What is the type of count?",
+  code: "const count = 3;",
+  options: ["3", "number", "any", "unknown"],
+  correctIndex: 0,
+  optionFormat: "code",
+  explanation: "const keeps the literal type.",
+}
+```
+
+## Notes on weight
+
+- No syntax-highlighting library and no editor framework.
+- The TypeScript compiler is not bundled. It is downloaded from jsDelivr on the
+  first "Run code" click and cached by the browser.
+- Code runs in a disposable Web Worker with a two-second timeout, so an
+  infinite loop cannot freeze the page.
+- Type checking uses `lib.es2020` plus `lib.dom`, fetched once from the same
+  CDN.
+- Cache Components is disabled so the site stays fully static and unknown
+  lessons return a real 404.
