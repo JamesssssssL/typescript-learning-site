@@ -43,6 +43,8 @@ lib/
 
 ## Lessons
 
+Beginner:
+
 1. Primitive types
 2. Inference and annotations
 3. Arrays and tuples
@@ -51,6 +53,23 @@ lib/
 6. Functions
 7. any, unknown, and never
 8. Aliases and interfaces
+
+Intermediate:
+
+9. Generics
+10. Type guards
+11. keyof and indexed access
+12. Utility types
+13. Mapped types
+14. The satisfies operator
+
+Advanced:
+
+15. Conditional types
+16. Template literal types
+17. Recursive types
+18. Declaration files
+19. Branded types
 
 ## Add a lesson
 
@@ -86,5 +105,6 @@ Practice questions are multiple choice:
   infinite loop cannot freeze the page.
 - Type checking uses `lib.es2020` plus `lib.dom`, fetched once from the same
   CDN.
+- "Watch out for" pairs wrap in place instead of scrolling horizontally.
 - Cache Components is disabled so the site stays fully static and unknown
   lessons return a real 404.

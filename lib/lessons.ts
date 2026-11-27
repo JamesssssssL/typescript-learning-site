@@ -1,13 +1,24 @@
 import { aliasesAndInterfaces } from "@/content/lessons/aliases-and-interfaces";
 import { anyUnknownNever } from "@/content/lessons/any-unknown-never";
 import { arraysAndTuples } from "@/content/lessons/arrays-and-tuples";
+import { brandedTypes } from "@/content/lessons/branded-types";
+import { conditionalTypes } from "@/content/lessons/conditional-types";
+import { declarationFiles } from "@/content/lessons/declaration-files";
 import { functions } from "@/content/lessons/functions";
+import { generics } from "@/content/lessons/generics";
 import { inferenceAndAnnotations } from "@/content/lessons/inference-and-annotations";
+import { keyofAndIndexedAccess } from "@/content/lessons/keyof-and-indexed-access";
+import { mappedTypes } from "@/content/lessons/mapped-types";
 import { objectsAndOptionalProperties } from "@/content/lessons/objects-and-optional-properties";
 import { primitiveTypes } from "@/content/lessons/primitive-types";
+import { recursiveTypes } from "@/content/lessons/recursive-types";
+import { satisfiesOperator } from "@/content/lessons/satisfies";
+import { templateLiteralTypes } from "@/content/lessons/template-literal-types";
+import { typeGuards } from "@/content/lessons/type-guards";
 import { unionsAndNarrowing } from "@/content/lessons/unions-and-narrowing";
+import { utilityTypes } from "@/content/lessons/utility-types";
 
-export type LessonLevel = "beginner" | "intermediate";
+export type LessonLevel = "beginner" | "intermediate" | "advanced";
 
 export type QuestionKind =
   | "predict-type"
@@ -66,6 +77,17 @@ const lessons: readonly Lesson[] = [
   functions,
   anyUnknownNever,
   aliasesAndInterfaces,
+  generics,
+  typeGuards,
+  keyofAndIndexedAccess,
+  utilityTypes,
+  mappedTypes,
+  satisfiesOperator,
+  conditionalTypes,
+  templateLiteralTypes,
+  recursiveTypes,
+  declarationFiles,
+  brandedTypes,
 ].sort((a, b) => a.order - b.order);
 
 export function getAllLessons(): readonly Lesson[] {

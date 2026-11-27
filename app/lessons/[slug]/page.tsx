@@ -95,19 +95,21 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
             <Callout key={gotcha.title} title={gotcha.title}>
               <p>{gotcha.explanation}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide">
+                <div className="flex min-w-0 flex-col">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-red-800 dark:text-red-300">
+                    <span aria-hidden>✗</span>
                     Wrong
                   </p>
-                  <pre className="mt-1 overflow-x-auto rounded-lg border border-red-300/60 bg-red-50 p-3 font-mono text-xs leading-5 text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
+                  <pre className="mt-1 flex-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-lg border border-red-300/60 bg-red-50 p-3 font-mono text-xs leading-5 text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
                     {gotcha.wrong}
                   </pre>
                 </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide">
+                <div className="flex min-w-0 flex-col">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-800 dark:text-green-300">
+                    <span aria-hidden>✓</span>
                     Right
                   </p>
-                  <pre className="mt-1 overflow-x-auto rounded-lg border border-green-300/60 bg-green-50 p-3 font-mono text-xs leading-5 text-green-900 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-200">
+                  <pre className="mt-1 flex-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere] rounded-lg border border-green-300/60 bg-green-50 p-3 font-mono text-xs leading-5 text-green-900 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-200">
                     {gotcha.right}
                   </pre>
                 </div>
@@ -175,7 +177,8 @@ export default async function LessonPage(props: PageProps<"/lessons/[slug]">) {
           </Link>
         ) : (
           <p className="text-sm text-muted">
-            That is the end of the sample track. More lessons are on the way.
+            That is the end of the track. Revisit a lesson or try the playground
+            in an earlier one.
           </p>
         )}
       </nav>

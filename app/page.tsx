@@ -21,14 +21,15 @@ export default function Home() {
     <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-16">
       <section>
         <p className="text-sm font-medium uppercase tracking-widest text-accent">
-          TypeScript fundamentals
+          TypeScript · beginner to advanced
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           Small lessons. Real syntax.
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
           Read one concept, see the mistake it prevents, then answer three
-          questions. No setup, no toy examples you will never use.
+          questions. Start with primitives and finish with conditional and
+          branded types.
         </p>
       </section>
 
@@ -38,7 +39,7 @@ export default function Home() {
             Lessons
           </h2>
           <span className="text-xs text-muted">
-            {lessons.length} available
+            {lessons.length} lessons · beginner to advanced
           </span>
         </div>
 

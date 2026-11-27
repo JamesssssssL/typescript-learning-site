@@ -15,7 +15,7 @@ export const arraysAndTuples: Lesson = {
 const names = ["Ada", "Grace"]; // string[]
 
 const pair: [string, number] = ["Ada", 36];
-const [name, age] = pair; // name: string, age: number`,
+const [personName, age] = pair; // personName: string, age: number`,
     notes: [
       "number[] and Array<number> mean the same thing.",
       "Tuple positions are typed individually, so pair[1] is a number.",
