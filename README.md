@@ -6,21 +6,23 @@ and ends with multiple-choice practice questions.
 
 ## Run it
 
+This project uses pnpm. The lockfile is `pnpm-lock.yaml`.
+
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open <http://localhost:3000>.
 
 ## Scripts
 
-| Command             | What it does                          |
-| ------------------- | ------------------------------------- |
-| `npm run dev`       | Start the dev server                  |
-| `npm run build`     | Type-check and build for production   |
-| `npm run lint`      | Run ESLint                            |
-| `npx tsc --noEmit`  | Type-check only                       |
+| Command                   | What it does                        |
+| ------------------------- | ----------------------------------- |
+| `pnpm dev`                | Start the dev server                |
+| `pnpm build`              | Type-check and build for production |
+| `pnpm lint`               | Run ESLint                          |
+| `pnpm exec tsc --noEmit`  | Type-check only                     |
 
 ## Structure
 
